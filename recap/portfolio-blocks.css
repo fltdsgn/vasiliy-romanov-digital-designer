@@ -55,11 +55,11 @@
   max-width: 1920px;
   --x5-gutter: clamp(24px, 3.23vw, 62px);
   margin-inline: auto;
-  min-height: 966px;
+  min-height: 0;
   flex-direction: column;
   align-items: center;
-  gap: 72px;
-  padding: 150px var(--x5-gutter);
+  gap: 56px;
+  padding: 80px var(--x5-gutter) 48px;
   border-radius: 0;
   background: #14151d;
   color: #fff;
@@ -84,7 +84,7 @@
 .x5-related__grid a {
   display: flex;
   min-width: 0;
-  height: 442px;
+  height: auto;
   flex-direction: column;
   justify-content: center;
   gap: 20px;
@@ -170,9 +170,9 @@
 
 @media (max-width: 1000px) {
   .tefs-topbar { padding-inline: 24px; }
-  .x5-related { --x5-gutter: 32px; min-height: 0; gap: 56px; padding: 100px var(--x5-gutter); }
+  .x5-related { --x5-gutter: 32px; min-height: 0; gap: 56px; padding: 80px var(--x5-gutter) 48px; }
   .x5-related__grid { gap: 20px; }
-  .x5-related__grid a { height: 340px; }
+  .x5-related__grid a { height: auto; }
   .x5-related__grid b,
   .x5-related__grid small { font-size: 16px; }
 }
@@ -202,9 +202,13 @@
   .x5-related__grid b,
   .x5-related__grid small { font-size: 20px; }
 }
+@media (min-width: 1300px) {
+  .x5-related { padding-bottom: 150px; }
+}
+.x5-related{padding-bottom:var(--footer-top-space)}
 
 @media (min-width: 601px) and (max-width: 800px) {
-  .x5-related { --x5-gutter: 22px; gap: 39px; padding: 70px var(--x5-gutter); }
+  .x5-related { --x5-gutter: 22px; gap: 39px; padding: 70px var(--x5-gutter) 48px; }
   .x5-related__heading .x5-kicker { margin-bottom: 8px; font-size: 14px; }
   .x5-related__heading h2 { font-size: 45px; }
   .x5-related__grid a,
@@ -232,3 +236,4 @@
   }
   .cta__note { font-size: 14px; }
 }
+.x5-related{padding-bottom:var(--footer-top-space)}

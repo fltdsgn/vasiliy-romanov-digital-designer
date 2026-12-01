@@ -808,6 +808,13 @@ const closeArchiveDialog = () => {
 };
 
 const archiveProjectDetails = {
+  tuktuk: {
+    image: 'assets/images/Tuktuk.jpg',
+    summary: 'Приложение для поиска контактов и мероприятий',
+    facts: [
+      { label: 'Формат', value: 'Мобильное приложение' },
+    ],
+  },
   recap: {
     image: 'assets/images/Modal/recap.jpg',
     summary: 'Сервис для подготовки к рабочим встречам и анализа коммуникации с помощью ИИ',

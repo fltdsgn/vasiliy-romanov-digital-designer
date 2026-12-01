@@ -983,3 +983,27 @@ body.archive-modal-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .archive-dialog[open] .archive-modal,.archive-dialog[open]::backdrop,.archive-dialog.is-fallback[open]{animation:none}
 }
+
+/* Shared spacing used by project endings and the footer. */
+:root{--footer-top-space:clamp(56px,5.2083vw,100px)}
+@media (min-width:901px) and (max-width:1366px){:root{--footer-top-space:48px}}
+@media (max-width:900px){:root{--footer-top-space:56px}}
+@media (min-width:601px) and (max-width:800px){:root{--footer-top-space:42px}}
+
+/* Keep project recommendation blocks aligned on tablet layouts. */
+@media (min-width:601px) and (max-width:999px){
+  .x5-related,.tefs-related,.nefis-page .nefis-related{padding:100px 40px!important}
+}
+
+/* Related-project cards stay inside the section padding on tablet widths. */
+@media (min-width:601px) and (max-width:1000px){
+  .x5-related__grid{width:100%!important;margin-right:0!important;margin-left:0!important}
+}
+
+@media (max-width:1000px){
+  .footer__arcade-link,.footer__arcade,.footer__game-cta{display:none!important}
+  .footer{padding-bottom:12px!important}
+}
+
+/* Keep the pointer-following project label on desktop; hide it on touch layouts. */
+@media(max-width:1000px){.project__hover-pill{display:none!important}}
