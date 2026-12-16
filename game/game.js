@@ -567,6 +567,10 @@
     else{ctx.save();ctx.globalAlpha=.38;drawArchiveBack();drawArchiveShelves();
     // Occasional service columns break the repeating shelving rhythm.
     for(let wx=Math.floor(camera/360)*360+250;wx<camera+W+360;wx+=360){const x=wx-camera;rect(x,25,13,132,'#263541');rect(x+3,27,7,126,'#475a63');rect(x+5,30,2,112,'#73817e');rect(x-4,146,21,4,'#88918a');rect(x-1,152,15,2,'#222d37');}ctx.restore();drawAtmosphere();}
+    if(mode==='title'){
+      drawFantasyGround(0,FLOOR,W,H-FLOOR);
+      return;
+    }
     if(illustrated)drawArchiveDoor();
     for(const p of platforms)drawPlatform(p);
     drawArchivePits();drawArchiveTraps();
@@ -1384,7 +1388,7 @@
     const vx=dx/len*360,vy=dy/len*360;player.face=facing;player.aimAngle=Math.atan2(vy,vx);
     playerShots.push({x:sx+dx/len*4,y:sy+dy/len*4,vx,vy,life:1.5,damage:1,alive:true});
   }
-  function startBossDefeat(){if(!boss)return;boss.hp=0;boss.state='defeat';boss.timer=boss.variant==='hr'?2.8:3.4;boss.walking=false;boss.jumping=false;boss.jumpWindup=0;hostileShots=[];mouse.left=false;if(boss.variant==='hr'){particles=[];playerShots=[];}}
+  function startBossDefeat(){if(!boss)return;boss.hp=0;boss.state='defeat';boss.timer=boss.variant==='hr'?2.8:3.4;boss.defeatFallSpeed=boss.jumping?(boss.jumpVy||0):0;boss.walking=false;boss.jumping=false;boss.jumpWindup=0;hostileShots=[];mouse.left=false;if(boss.variant==='hr'){particles=[];playerShots=[];}}
   function damageBoss(amount){if(!boss||boss.state!=='vulnerable'||boss.hitCooldown>0||boss.phaseShield>0)return;if(boss.variant==='creative'&&boss.phase>=2)amount*=.62;boss.hp=Math.max(0,boss.hp-amount);boss.flash=.18;boss.hitCooldown=.18;boss.vulnLeft=boss.timer;boss.state='hurt';boss.timer=.2;tone(boss.hp===0?160:520,.1,boss.hp===0?'sawtooth':'square');if(boss.hp<=0)startBossDefeat();else spawnBurst(boss.x+18,boss.y+58,'#f4d49d',11);}
   function beginPortfolioFinale(){
     if(!boss||portfolioFinale)return;boss.state='ascend';boss.timer=1.8;boss.walking=false;boss.jumping=false;boss.vx=0;boss.warningXs=[];boss.floorTrapWarning=0;boss.floorTrapActive=0;portfolioFinale={phase:'bossAscend',timer:1.8,pedestalRise:0};hostileShots=[];playerShots=[];creativeDrones=[];particles=[];mouse.left=false;player.vx=0;player.vy=0;tone(420,.24,'triangle');
@@ -1616,6 +1620,12 @@
     else if(boss.variant==='ceo'&&boss.phase===1&&boss.hp<=boss.maxHp*.34){boss.phase=2;boss.phaseBanner=2.4;boss.phaseShield=1.8;boss.attackIndex=0;boss.moveSpeed=92;tone(120,.32,'sawtooth');}
     boss.phaseBanner=Math.max(0,(boss.phaseBanner||0)-dt);boss.phaseShield=Math.max(0,(boss.phaseShield||0)-dt);
     if(boss.state==='defeat'){
+      // Land airborne poses before the defeat presentation continues.
+      const landingY=boss.variant==='creative'?83:boss.variant==='hr'?FLOOR-boss.h:boss.y;
+      if(boss.y<landingY){
+        boss.defeatFallSpeed=(boss.defeatFallSpeed||0)+430*dt;
+        boss.y=Math.min(landingY,boss.y+boss.defeatFallSpeed*dt);
+      }
       if(boss.timer>0)boss.timer-=dt;
       if(boss.variant!=='hr'&&boss.variant!=='creative')for(let i=0;i<2;i++)spawnBurst(boss.x+12+Math.random()*90,boss.y+20+Math.random()*85,i%2?'#ee6a5c':'#cfc1a4',1);
       if(coreStage===2&&boss.variant==='hr'){

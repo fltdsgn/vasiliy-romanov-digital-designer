@@ -1007,3 +1007,4 @@ body.archive-modal-open{overflow:hidden}
 
 /* Keep the pointer-following project label on desktop; hide it on touch layouts. */
 @media(max-width:1000px){.project__hover-pill{display:none!important}}
+@media(max-width:600px){#archive .archive__heading{padding-top:75px}}

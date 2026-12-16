@@ -95,3 +95,39 @@ html.game-embed body { display: block; padding: 0; background: #10131c; }
   .game-embed .game-wrap { width: min(100%, calc(100dvh * 1.5)); max-height: 100%; }
   .game-embed .hud-bottom { display: none; }
 }
+
+/* Standalone page */
+html:not(.game-embed) body {
+  min-height: 100dvh;
+  padding: 16px clamp(12px, 2.5vw, 48px);
+}
+html:not(.game-embed) .shell {
+  width: min(100%, 1680px, calc((100dvh - 140px) * 1.5));
+  display: grid;
+  gap: 12px;
+}
+.game-page-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.game-page-return {
+  display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px;
+  border: 1px solid var(--line); border-radius: 24px; color: var(--white);
+  text-decoration: none; font-size: 15px; background: var(--panel);
+}
+.game-page-return:hover, .game-page-return:focus-visible { border-color: var(--lime); }
+.game-page-title { color: var(--muted); font-size: 14px; }
+html:not(.game-embed) .hud-bottom { min-height: 40px; }
+.game-embed .game-page-header { display: none; }
+.title-card { width: min(850px, 100%); container-type: inline-size; }
+.title-card h1 {
+  font-size: clamp(24px, 10cqw, 76px);
+  white-space: normal;
+  text-wrap: balance;
+  text-align: center;
+  overflow-wrap: normal;
+}
+/* The title scene is a still backdrop until the game starts. */
+.game-wrap:has(.title-card) .overlay { pointer-events: auto; cursor: default; }
+.game-wrap:has(.title-card) canvas { cursor: default; }
+@media (max-width: 700px) {
+  html:not(.game-embed) .shell { width: 100%; gap: 10px; }
+  html:not(.game-embed) .hud-bottom { padding: 8px 0; }
+}

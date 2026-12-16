@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Погода · iPhone Duo</title>
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-BM9wztIh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BH7l2Ptn.css">
+</head>
+<body>
+  <main>
+    <a class="site-return" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h13"/></svg><span>Вернуться на сайт</span></a>
+    <canvas id="view" tabindex="0" aria-label="iPhone Duo. Актуальная погода Сан-Франциско. Для вращения тяните мышью в любой точке сцены. Прокручивайте прогноз колесом над дисплеем или пальцем по экрану."></canvas>
+    <div id="loading" role="status">Загружаю сцену…</div>
+    <video id="film" playsinline preload="auto" muted loop hidden src="./weather.mp4"></video>
+    <nav aria-label="Управление презентацией">
+      <button id="fold" aria-label="Сложить" title="Сложить или раскрыть (F)"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M12 5v14"/></svg><span>Сложить</span></button>
+      <details id="city-panel">
+        <summary id="city" title="Выбрать город" aria-label="Выбрать город. Сейчас Сан-Франциско"><img class="city-pin" src="./ui/location.svg" width="15" height="15" alt=""><span>Сан-Франциско</span></summary>
+        <section aria-label="Поиск города">
+          <input id="city-search" type="search" aria-label="Название города" autocomplete="off" placeholder="Поиск города">
+          <p id="city-search-status" class="visually-hidden" role="status" aria-live="polite"></p>
+          <p id="city-feedback" role="status" hidden></p>
+          <div id="city-results" role="group" aria-label="Города"></div>
+          <div class="city-locate-row">
+            <button id="locate-city" type="button">Определить</button>
+          </div>
+        </section>
+      </details>
+      <i></i>
+      <button id="out" title="Отдалить (−)" aria-label="Отдалить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button id="in" title="Приблизить (+)" aria-label="Приблизить"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button id="home" aria-label="Вернуться к исходному виду" title="Исходный вид (R)"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.6 7M4 4v6h6"/></svg></button>
+      <button id="full" aria-label="Полный экран" title="Полный экран"><svg viewBox="0 0 24 24"><path d="M4 9V5q0-1 1-1h4m6 0h4q1 0 1 1v4M4 15v4q0 1 1 1h4m6 0h4q1 0 1-1v-4"/></svg></button>
+    </nav>
+    <details id="credits-panel">
+      <summary id="credits-open" aria-label="Использованные макеты, модели и источники" title="Использованные макеты и источники">i</summary>
+      <button id="credits-backdrop" type="button" tabindex="-1" aria-hidden="true"></button>
+      <section aria-labelledby="credits-title">
+        <h2 id="credits-title">Источники и лицензии</h2>
+        <button id="credits-close" type="button" aria-label="Закрыть информацию"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <ul>
+        <li><strong>Погода и выбор города</strong><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a><span>Погодные данные CC BY 4.0, бесплатно для некоммерческого использования. Поиск городов использует геоданные GeoNames.</span></li>
+        <li><strong>Геомагнитная активность</strong><a href="https://www.spaceweather.gov/products/planetary-k-index" target="_blank" rel="noreferrer">NOAA Space Weather Prediction Center</a><span>Шкала Kp: 0–9; при Kp 5 и выше NOAA классифицирует геомагнитную бурю.</span></li>
+        <li><strong>3D-модель iPhone Duo</strong><a href="https://github.com/jal-co/iphone-duo/tree/3674f3343d20a72fd6c7277bdd5cfeffc9216f7d" target="_blank" rel="noreferrer">jal-co/iphone-duo на GitHub</a><span>Код репозитория под MIT. Модель Apple и её текстуры исключены из MIT и остаются собственностью Apple и правообладателей.</span></li>
+        <li><strong>3D-движок</strong><a href="https://threejs.org/" target="_blank" rel="noreferrer">Three.js · MIT</a><span>Библиотека для интерактивной 3D-сцены.</span></li>
+        <li><strong>Интерфейс и иконки погоды</strong><span>Дизайн и исходные иконки предоставлены автором проекта.</span></li>
+        <li><strong>Фон и окружение</strong><span>Сгенерированные и подготовленные для этого эксперимента изображения и материалы.</span></li>
+      </ul>
+      <p id="weather-status" role="status">Погода загружается…</p>
+      </section>
+    </details>
+    <div id="tip"><span>Тяни мышью для вращения · Колесо над экраном листает прогноз</span><span>Свайп по окружению вращает сцену · Свайп по дисплею листает прогноз</span></div>
+  </main>
+</body>
+</html>

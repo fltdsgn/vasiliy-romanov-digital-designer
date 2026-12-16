@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="35" height="36" viewBox="0 0 35 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2147239208" clip-path="url(#clip0_0_211)">
+<ellipse id="Ellipse 203200538" opacity="0.3" cx="18.0312" cy="17.0262" rx="15.0312" ry="15.1537" fill="url(#paint0_linear_0_211)"/>
+<g id="SF-Pro-Display &#226;&#128;&#162; moon.fill" filter="url(#filter0_f_0_211)">
+<path d="M23.6289 9.40552C23.6289 7.60376 23.2334 5.78735 22.8672 4.65942C22.7793 4.3811 22.7354 4.21997 22.7354 4.02954C22.7354 3.61938 23.1016 3.17993 23.6436 3.17993C23.7754 3.17993 24.127 3.20923 24.4639 3.32642C29.2393 5.14282 33.0625 10.6213 33.0625 16.9202C33.0625 25.5041 26.9102 32.0666 18.2969 32.0666C12.1592 32.0667 6.3291 28.4338 4.16113 23.0139C4.04395 22.6917 4 22.3547 4 22.179C4 21.6223 4.43945 21.3293 4.83496 21.3293C4.98145 21.3293 5.18652 21.344 5.52344 21.4905C6.73926 22.0032 9.08301 22.3987 10.7236 22.3987C18.6631 22.3987 23.6289 17.3303 23.6289 9.40552Z" fill="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_211" x="2" y="1.17993" width="33.0625" height="32.8867" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1" result="effect1_foregroundBlur_0_211"/>
+</filter>
+<linearGradient id="paint0_linear_0_211" x1="9.56368" y1="5.1998" x2="25.4611" y2="22.6288" gradientUnits="userSpaceOnUse">
+<stop stop-color="#737373" stop-opacity="0"/>
+<stop offset="0.569611" stop-color="#9B9B9B" stop-opacity="0.22"/>
+<stop offset="1" stop-color="#D9D9D9"/>
+</linearGradient>
+<clipPath id="clip0_0_211">
+<rect width="35" height="36" fill="white"/>
+</clipPath>
+</defs>
+</svg>

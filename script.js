@@ -940,7 +940,7 @@ function openArchiveProject(card) {
   const summary = project.summary || card.querySelector('.archive-card__caption small')?.textContent.trim() || '';
   const cardImage = card.querySelector('.archive-card__image img');
   const cardLogo = card.querySelector('.archive-card__logo, .archive-card__logo--text');
-  const cardTags = [...card.querySelectorAll('.archive-card__image > span')].map((tag) => tag.textContent.trim()).filter(Boolean);
+  const cardTags = [...card.querySelectorAll('.archive-card__image > span, .archive-card__tags > span')].map((tag) => tag.textContent.trim()).filter(Boolean);
   archiveDialogTitle.textContent = title;
   archiveDialogSummary.textContent = summary;
   archiveDialogImage.src = project.image || cardImage?.getAttribute('src') || '';
@@ -961,7 +961,7 @@ function openArchiveProject(card) {
   const hasSingleAction = actions.length === 1;
   archiveDialogActions.hidden = actions.length === 0;
   archiveDialogActions.classList.toggle('archive-modal__actions--recap', card.dataset.archiveCard === 'recap');
-  archiveDialogActions.innerHTML = actions.map((action) => `<a class="archive-modal__action${action.external && !hasSingleAction ? ' archive-modal__action--secondary' : ''}${card.dataset.archiveCard === 'recap' && action.href === '/recap/' ? ' archive-modal__action--case' : ''}" href="${escapeArchiveText(action.href)}"${action.external ? ' target="_blank" rel="noopener noreferrer"' : ''}><span class="archive-modal__action-label">${escapeArchiveText(action.label)}</span>${action.external ? '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>' : ''}</a>`).join('');
+  archiveDialogActions.innerHTML = actions.map((action) => `<a class="archive-modal__action${action.external && !hasSingleAction ? ' archive-modal__action--secondary' : ''}${card.dataset.archiveCard === 'recap' && action.href === '/recap/' ? ' archive-modal__action--case' : ''}" href="${escapeArchiveText(action.href)}" target="_blank" rel="noopener noreferrer"><span class="archive-modal__action-label">${escapeArchiveText(action.label)}</span>${action.external ? '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>' : ''}</a>`).join('');
   const facts = project.facts || [
     { label: 'Направление', value: cardTags.slice(0, -1).join(' · ') || 'Проект' },
     { label: 'Год', value: cardTags.at(-1) || '—' },
@@ -1667,22 +1667,12 @@ if (tefsPage && !prefersReducedMotion.matches && 'IntersectionObserver' in windo
   revealTargets.forEach(element => tefsRevealObserver.observe(element));
 }
 
-const gameDialog = document.querySelector('[data-game-dialog]');
-const gameFrame = gameDialog?.querySelector('[data-game-frame]');
-const gameOpeners = document.querySelectorAll('[data-game-open]');
-
-if (gameDialog && gameFrame && typeof gameDialog.showModal === 'function') {
-  gameOpeners.forEach((opener) => {
-    opener.addEventListener('click', (event) => {
-      event.preventDefault();
-      if (gameDialog.open) return;
-      gameFrame.src = '/game/?embed=1';
-      gameDialog.showModal();
-    });
-  });
-  gameDialog.querySelector('[data-game-close]')?.addEventListener('click', () => gameDialog.close());
-  gameDialog.addEventListener('click', (event) => {
-    if (event.target === gameDialog) gameDialog.close();
-  });
-  gameDialog.addEventListener('close', () => gameFrame.removeAttribute('src'));
-}
+document.querySelector('[data-home-archive="getmecar"]')?.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const card = document.createElement('article');
+  card.dataset.archiveCard = 'getmecar';
+  card.innerHTML = '<div class="archive-card__caption"><b>GetMeCar</b><small>Сервис для аренды транспорта</small></div>';
+  event.preventDefault();
+  openArchiveProject(card);
+  archiveDialogTrigger = event.currentTarget;
+});
