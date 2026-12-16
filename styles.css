@@ -1008,3 +1008,12 @@ body.archive-modal-open{overflow:hidden}
 /* Keep the pointer-following project label on desktop; hide it on touch layouts. */
 @media(max-width:1000px){.project__hover-pill{display:none!important}}
 @media(max-width:600px){#archive .archive__heading{padding-top:75px}}
+
+/* Space between the last project and the showreel. */
+main > #showreel { margin-top:150px; }
+@media (min-width:601px) and (max-width:1000px) {
+  main > #showreel { margin-top:100px; }
+}
+@media (max-width:600px) {
+  main > #showreel { margin-top:75px; }
+}
