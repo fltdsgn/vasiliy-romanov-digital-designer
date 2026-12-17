@@ -653,7 +653,9 @@ if ('IntersectionObserver' in window && floatingNavSections.length) {
 
     const current = floatingNavSections.find((section) => activeFloatingSections.has(section.id));
     floatingNavLinks.forEach((link) => {
-      const active = current && link.hash === `#${current.id}`;
+      const currentId = current?.id === 'showreel' && window.matchMedia('(max-width: 600px)').matches
+        ? 'projects' : current?.id;
+      const active = currentId && link.hash === `#${currentId}`;
       link.classList.toggle('is-active', Boolean(active));
       if (active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -668,14 +670,14 @@ if ('IntersectionObserver' in window && floatingNavSections.length) {
 
 const archiveCards = [...document.querySelectorAll('[data-archive-card]')];
 const desktopArchive = window.matchMedia('(min-width: 601px)');
-const tabletArchive = window.matchMedia('(min-width: 601px) and (max-width: 800px)');
+const tabletArchive = window.matchMedia('(min-width: 601px) and (max-width: 1000px)');
 const archiveBoard = document.querySelector('.archive__board');
 const archiveWorld = document.querySelector('.archive__universe');
 const archiveTile = document.querySelector('.archive__world');
 const archiveScale = () => tabletArchive.matches ? 0.7 : 1;
-const archivePeriodX = () => 2704 * archiveScale();
-const archivePeriodY = () => 1560 * archiveScale();
-const archiveViewStorageKey = 'vasiliy-romanov-portfolio-archive-view-v6';
+const archivePeriodX = () => (tabletArchive.matches ? 2028 : 2704) * archiveScale();
+const archivePeriodY = () => (tabletArchive.matches ? 1040 : 1560) * archiveScale();
+const archiveViewStorageKey = 'vasiliy-romanov-portfolio-archive-view-v7';
 
 const syncArchiveCopies = () => {
   if (!archiveWorld || !archiveTile) return;
@@ -710,8 +712,9 @@ if (archiveBoard && desktopArchive.matches && !window.matchMedia('(prefers-reduc
 
 if (archiveBoard && archiveWorld && archiveTile && desktopArchive.matches) {
   archiveCards.forEach((card, index) => {
-    card.style.left = `${(index % 4) * 676 * archiveScale()}px`;
-    card.style.top = `${Math.floor(index / 4) * 520 * archiveScale()}px`;
+    const columns = tabletArchive.matches ? 3 : 4;
+    card.style.left = `${(index % columns) * 676 * archiveScale()}px`;
+    card.style.top = `${Math.floor(index / columns) * 520 * archiveScale()}px`;
   });
   syncArchiveCopies();
 

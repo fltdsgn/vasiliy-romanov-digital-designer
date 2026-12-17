@@ -39,8 +39,9 @@ window.createVibeLens = function(lens) {
       return;
     }
     // Red and green store source offsets. Blue blends in directional blur.
-    const zone = Math.min(w * .24, 450);
-    const scale = Math.min(h * .31, 300);
+    const tablet = matchMedia('(max-width: 1200px)').matches;
+    const zone = Math.min(w * (tablet ? .20 : .24), 450);
+    const scale = Math.min(h * .31, 300) * (tablet ? .55 : 1);
     const canvas = document.createElement('canvas');
     canvas.width = 512;
     canvas.height = 192;
@@ -61,7 +62,7 @@ window.createVibeLens = function(lens) {
     }
     ctx.putImageData(pixels,0,0);
     channels.forEach((node,i) => node.setAttribute('scale',scale*(1+(i-1)*.095)));
-    blur.setAttribute('stdDeviation', Math.min(20,w*.012)+' 3');
+    blur.setAttribute('stdDeviation', Math.min(20,w*.012)*(tablet ? .55 : 1)+' '+(tablet ? 1.65 : 3));
     for (const el of [filter,field]) { el.setAttribute('x',0); el.setAttribute('y',0); el.setAttribute('width',w); el.setAttribute('height',h); }
     filter.setAttribute('filterUnits','userSpaceOnUse');
     field.setAttribute('href',canvas.toDataURL());

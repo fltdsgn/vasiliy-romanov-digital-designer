@@ -1017,3 +1017,60 @@ main > #showreel { margin-top:150px; }
 @media (max-width:600px) {
   main > #showreel { margin-top:75px; }
 }
+@media (min-width:601px) and (max-width:1000px) {
+  .archive__universe {
+    position:absolute;
+    left:-1779.6px;
+    top:-941px;
+    width:4258.8px;
+    height:2184px;
+  }
+  .archive__world {
+    position:absolute;
+    left:1419.6px;
+    top:728px;
+    width:1419.6px;
+    height:728px;
+    display:block;
+    padding:0;
+  }
+  .archive-card {
+    position:absolute;
+    transform:scale(.7);
+    transform-origin:top left;
+    width:634px;
+  }
+  .archive__board { overflow:hidden; touch-action:pan-y; }
+  .archive__board::after { content:"Листайте вбок"; }
+  .float-nav {
+    display:flex !important;
+    left:50%;
+    right:auto;
+    bottom:12px;
+    width:min(80vw,680px);
+    max-width:80vw;
+    justify-content:space-between;
+    gap:0;
+    padding:5px;
+    overflow:visible;
+    transform:translateX(-50%);
+  }
+  .float-nav > a {
+    flex:1 1 0;
+    min-width:0;
+    min-height:44px;
+    padding:8px 3px;
+    font-size:clamp(11px,1.4vw,14px);
+    line-height:1.15;
+    white-space:nowrap;
+  }
+  .float-nav__desktop-label { display:none !important; }
+  .float-nav__mobile-label { display:inline !important; }
+  .float-nav > .float-nav__concepts { display:flex !important; }
+  html.has-hero-entrance .float-nav.is-entrance-pending { transform:translate3d(-50%,24px,0); }
+  html.has-hero-entrance .float-nav.is-entrance-visible { transform:translate3d(-50%,0,0); }
+}
+@media (max-width:600px) {
+  .float-nav > a[href="#showreel"] { display:none !important; }
+  .float-nav { left:12px; right:12px; }
+}

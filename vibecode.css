@@ -200,3 +200,31 @@ main>#contact{order:8}
 }
 .vibe-card:has(a[href="/duo/"]){cursor:pointer}
 .vibe-card:has(.vibe-card__open){cursor:pointer}
+
+@media (max-width:600px) { .vibecode { padding-bottom:0; } }
+
+/* Keep the optical filter's sampling boundary out of the intro on tablets. */
+@media (min-width:601px) and (max-width:1200px) and (prefers-reduced-motion:no-preference){
+  .vibecode__lens{clip-path:inset(var(--bleed) 0 3px)}
+}
+
+@media (min-width:601px) and (max-width:1200px){
+  .vibe-card{width:min(480px,calc((100vw - 2 * var(--gutter) - 40px) / 2 * .8))}
+}
+@media (min-width:601px) and (max-width:900px){
+  .vibe-card{width:min(448px,calc(57.6vw - 19.2px))}
+}
+
+@media (max-width:1200px){
+  .vibe-card{position:relative}
+  .vibe-card__open,.vibe-card__open:hover,.vibe-card__open:focus-visible{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+  }
+  .vibe-card:focus-within{outline:2px solid #161a20;outline-offset:4px}
+}
+
+@media (min-width:601px) and (max-width:1200px){
+  .vibecode{padding-bottom:60px}
+  .vibecode__intro p{font-size:clamp(20px,2.4vw,28px);white-space:normal;max-width:900px;line-height:1.3}
+}
