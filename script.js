@@ -1,4 +1,4 @@
-document.querySelectorAll('video:not([controls])').forEach((video) => {
+document.querySelectorAll('video:not([controls], .vibe-card__video)').forEach((video) => {
   const host = video.parentElement;
   if (host && !host.querySelector('[data-showreel-toggle], [data-b2b-video-open]')) {
     const badgeHost = host.closest('.tefs-webpages__challenge-viewport')?.closest('.tefs-webpages__challenge') || host;
